@@ -1,14 +1,47 @@
-# Arquivo de variáveis de ambiente 
+# Ambiente virtual
+.venv/
+venv/
+env/
+ENV/
+
+# Variáveis de ambiente
 .env
+.env.*
+!.env.example
 
-# Pasta de dados gerados
+# Dados gerados em runtime
 data/
+*.csv
+!air_quality_sp.csv
 
-# Cache e artefatos do Python
+# Modelos e artefatos (descomente se não quiser versionar)
+# model.keras
+# scaler.pkl
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
 
-# Ambientes virtuais
-.venv
-venv
-env
+# Streamlit
+.streamlit/secrets.toml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log

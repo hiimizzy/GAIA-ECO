@@ -18,9 +18,10 @@ from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from tensorflow.keras.models import load_model
 from sklearn.preprocessing import MinMaxScaler
+import matplotlib.pyplot as plt
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-AIR_QUALITY_CSV_PATH = os.path.join(BASE_DIR, 'air_quality_sp.csv')
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AIR_QUALITY_CSV_PATH = os.path.join(BASE_DIR, 'data', 'air_quality_sp.csv')
 
 
 # 1. CARREGAR MODELO E SCALER

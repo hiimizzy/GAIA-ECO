@@ -21,7 +21,7 @@ WAQI_TOKEN = os.getenv("WAQI_TOKEN")
 
 if not WAQI_TOKEN:
     st.error("Token WAQI não encontrado. Verifique o arquivo .env")
-    st.stop()  
+    st.stop()
 
 
 # CONFIGURAÇÕES
@@ -58,6 +58,7 @@ def fetch_air_quality():
 
     return pd.DataFrame([row])
 
+
 # SALVAR DADOS NO CSV
 
 def save_data(df_new):
@@ -79,6 +80,17 @@ def save_data(df_new):
 # INTERFACE STREAMLIT
 
 st.title("🌫️>⩊< Qualidade do Ar — Parque D. Pedro II (SP)")
+
+# Barra lateral — navegação explícita (além do menu automático do Streamlit)
+
+with st.sidebar:
+    st.header("🧭 Navegação")
+    st.markdown(
+        "- **Relatos da Comunidade**\n"
+        "- **Dashboard XAI (LSTM + SHAP)**"
+    )
+
+# Coleta de dados
 
 if st.button("📡 Coletar dados agora"):
     df_new = fetch_air_quality()
@@ -102,8 +114,3 @@ if os.path.exists(DATA_PATH) and os.stat(DATA_PATH).st_size > 0:
     st.dataframe(df)
 else:
     st.info("Nenhum dado coletado ainda.")
-    
-# "c:\Users\arauj\OneDrive\Área de Trabalho\air_quality_sp\air_quality"
-# 
-# cd air_quality
-# streamlit run app.py

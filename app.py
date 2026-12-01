@@ -1,116 +1,66 @@
 import streamlit as st
-import requests
-import pandas as pd
-import os
-from datetime import datetime
-from dotenv import load_dotenv
 
 # CONFIGURAÇÃO DA PÁGINA
-
 st.set_page_config(
-    page_title="Qualidade do Ar",
+    page_title="GAIA ECO - Monitoramento Ambiental",
+    page_icon="🌿",
     layout="centered"
 )
 
+# ==========================================
+# CABEÇALHO / BOAS-VINDAS
+# ==========================================
+st.title("🌿 Bem-vindo ao GAIA ECO")
+st.subheader("Sistema Inteligente e Participativo de Monitoramento da Qualidade do Ar")
+st.markdown("---")
 
-# CARREGAR VARIÁVEIS DE AMBIENTE
+# ==========================================
+# A IMPORTÂNCIA DO TEMA
+# ==========================================
+st.markdown("""
+### Por que monitorar a qualidade do ar?
+Respirar ar limpo é um direito básico, mas muitas vezes invisível. A poluição atmosférica e as queimadas afetam diretamente a nossa saúde, especialmente de crianças, idosos e pessoas com problemas respiratórios. 
 
-load_dotenv()
+O **GAIA ECO** nasceu da necessidade de levar informação acessível e atualizada para a população de **Redenção (PA)** e regiões próximas. Nosso objetivo é transformar dados complexos em alertas simples e ações preventivas.
+""")
 
-WAQI_TOKEN = os.getenv("WAQI_TOKEN")
+# -------------------------------------------------------
+st.markdown("### 🛠️ O que você encontra por aqui?")
 
-if not WAQI_TOKEN:
-    st.error("Token WAQI não encontrado. Verifique o arquivo .env")
-    st.stop()
+col1, col2 = st.columns(2)
 
+with col1:
+    st.info("""
+    **📊 Dashboard e Previsões**
+    Acompanhe o Índice de Qualidade do Ar (AQI) em tempo real e veja a previsão das próximas horas, gerada por Inteligência Artificial (LSTM).
+    """)
+    
+    st.success("""
+    **🧠 Explicabilidade (XAI)**
+    Não entregamos apenas números. Usamos IA explicável (SHAP) para mostrar *por que* a qualidade do ar está piorando ou melhorando.
+    """)
 
-# CONFIGURAÇÕES
+with col2:
+    st.warning("""
+    **💬 Participação da Comunidade**
+    Você é a peça chave! Nosso formulário permite que moradores relatem sintomas ou avistamentos de fumaça, cruzando a percepção humana com os dados das máquinas.
+    """)
+    
 
-CITY_URL = "https://api.waqi.info/feed/@8490/"  # Parque D. Pedro II
-DATA_PATH = "data/dataset.csv"
+st.markdown("---")
 
+# ==========================================
+# CHAMADA PARA AÇÃO (COMO USAR)
+# ==========================================
+st.markdown("### 🧭 Como navegar?")
+st.markdown("""
+Utilize o **menu lateral esquerdo** para explorar o sistema:
 
-# BUSCAR DADOS DA API
+1. **Relatos da Comunidade:** Adicione sua percepção sobre o ar da sua região.
+2. **Dashboard XAI:** Veja os dados da estação, as previsões da IA e as explicações detalhadas.
+""")
 
-def fetch_air_quality():
-    url = f"{CITY_URL}?token={WAQI_TOKEN}"
-    response = requests.get(url, timeout=10)
-    data = response.json()
-
-    if data.get("status") != "ok":
-        st.error("Erro ao acessar a API WAQI")
-        return None
-
-    iaqi = data["data"]["iaqi"]
-
-    row = {
-        "timestamp": datetime.now(),
-        "aqi": data["data"]["aqi"],
-        "pm25": iaqi.get("pm25", {}).get("v"),
-        "pm10": iaqi.get("pm10", {}).get("v"),
-        "no2": iaqi.get("no2", {}).get("v"),
-        "o3": iaqi.get("o3", {}).get("v"),
-        "co": iaqi.get("co", {}).get("v"),
-        "so2": iaqi.get("so2", {}).get("v"),
-        "temp": iaqi.get("t", {}).get("v"),
-        "humidity": iaqi.get("h", {}).get("v"),
-    }
-
-    return pd.DataFrame([row])
-
-
-# SALVAR DADOS NO CSV
-
-def save_data(df_new):
-    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-
-    # Arquivo não existe ou está vazio
-    if not os.path.exists(DATA_PATH) or os.stat(DATA_PATH).st_size == 0:
-        df_new.to_csv(DATA_PATH, index=False)
-        return df_new
-
-    # Caso normal: concatena histórico
-    df_old = pd.read_csv(DATA_PATH)
-    df_all = pd.concat([df_old, df_new], ignore_index=True)
-    df_all.to_csv(DATA_PATH, index=False)
-
-    return df_all
-
-
-# INTERFACE STREAMLIT
-
-st.title("🌫️>⩊< Qualidade do Ar — Parque D. Pedro II (SP)")
-
-# Barra lateral — navegação explícita (além do menu automático do Streamlit)
-
-with st.sidebar:
-    st.header("🧭 Navegação")
-    st.markdown(
-        "- **Relatos da Comunidade**\n"
-        "- **Dashboard XAI (LSTM + SHAP)**"
-    )
-
-# Coleta de dados
-
-if st.button("📡 Coletar dados agora"):
-    df_new = fetch_air_quality()
-
-    if df_new is not None:
-        df_all = save_data(df_new)
-        st.success("Dados coletados e salvos com sucesso!")
-        st.metric("AQI Atual", int(df_new["aqi"].iloc[0]))
-
-
-# VISUALIZAR OS DADOS
-
-if os.path.exists(DATA_PATH) and os.stat(DATA_PATH).st_size > 0:
-    df = pd.read_csv(DATA_PATH)
-    df["timestamp"] = pd.to_datetime(df["timestamp"])
-
-    st.subheader("📊 Histórico de AQI")
-    st.line_chart(df.set_index("timestamp")["aqi"])
-
-    st.subheader("📄 Dados brutos")
-    st.dataframe(df)
-else:
-    st.info("Nenhum dado coletado ainda.")
+# Rodapé discreto
+st.markdown("---")
+st.caption("Desenvolvido por: Isabela Araujo, Pedro Henrique A. Ribeiro, Rodrigo Gadelha e Samya Rodrigues.")
+st.caption("Projeto acadêmico focado em Saúde Ambiental e Tecnologia.")

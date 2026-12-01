@@ -5,9 +5,6 @@ from datetime import datetime
 import pandas as pd
 import streamlit as st
 
-# ──────────────────────────────────────────────────────────────
-# CONFIG
-# ──────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Relatos da Comunidade",
     page_icon="💬",
@@ -54,8 +51,9 @@ st.markdown(
     "humana** com os dados da estação do Parque D. Pedro II."
 )
 
-# FORMULÁRIO
-
+# ──────────────────────────────────────────────────────────────
+# UI — FORMULÁRIO
+# ──────────────────────────────────────────────────────────────
 st.subheader("📝 Enviar um relato")
 
 with st.form("form_relato", clear_on_submit=True):
@@ -118,5 +116,58 @@ with st.form("form_relato", clear_on_submit=True):
 
 st.divider()
 
+# ──────────────────────────────────────────────────────────────
+# UI — VISUALIZAÇÃO
+# ──────────────────────────────────────────────────────────────
+df = load_reports()
 
-# streamlit run pages/1_relatos.py
+if df.empty:
+    st.info("Ainda não há relatos. Seja o primeiro a contribuir!")
+    st.stop()
+
+st.subheader(f"📊 {len(df)} relato(s) recebido(s)")
+
+# Filtros
+col_f1, col_f2 = st.columns(2)
+with col_f1:
+    filtro_cat = st.multiselect(
+        "Filtrar por categoria",
+        options=sorted(df["categoria"].dropna().unique().tolist()),
+        default=None,
+    )
+with col_f2:
+    filtro_bairro = st.text_input("Filtrar por bairro (contém)").strip().lower()
+
+df_view = df.copy()
+if filtro_cat:
+    df_view = df_view[df_view["categoria"].isin(filtro_cat)]
+if filtro_bairro:
+    df_view = df_view[
+        df_view["bairro"].fillna("").str.lower().str.contains(filtro_bairro)
+    ]
+
+# Métricas resumo
+m1, m2, m3 = st.columns(3)
+m1.metric("Total de relatos", len(df_view))
+m2.metric("Intensidade média", f"{df_view['intensidade'].mean():.1f}" if not df_view.empty else "—")
+m3.metric("Bairros distintos", df_view["bairro"].nunique() if not df_view.empty else 0)
+
+# Tabela
+st.dataframe(
+    df_view.sort_values("timestamp", ascending=False)[
+        ["timestamp", "nome", "bairro", "categoria", "intensidade", "relato", "sintomas"]
+    ],
+    use_container_width=True,
+    hide_index=True,
+)
+
+# Gráfico de barras por categoria
+if not df_view.empty:
+    st.subheader("Distribuição por categoria")
+    st.bar_chart(df_view["categoria"].value_counts())
+
+    st.subheader("Intensidade média por bairro")
+    media_bairro = (
+        df_view.groupby("bairro")["intensidade"].mean().sort_values(ascending=False)
+    )
+    st.bar_chart(media_bairro)

@@ -8,15 +8,12 @@ st.set_page_config(
 )
 
 # ==========================================
-# CABEÇALHO / BOAS-VINDAS
-# ==========================================
+
 st.title("🌿 Bem-vindo ao GAIA ECO")
-st.subheader("Sistema Inteligente e Participativo de Monitoramento da Qualidade do Ar")
 st.markdown("---")
 
 # ==========================================
-# A IMPORTÂNCIA DO TEMA
-# ==========================================
+
 st.markdown("""
 ### Por que monitorar a qualidade do ar?
 Respirar ar limpo é um direito básico, mas muitas vezes invisível. A poluição atmosférica e as queimadas afetam diretamente a nossa saúde, especialmente de crianças, idosos e pessoas com problemas respiratórios. 

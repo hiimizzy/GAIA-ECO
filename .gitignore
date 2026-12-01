@@ -45,3 +45,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+
+# esconder arquivos importantes
+# git rm --cached .env
+# git commit -m "Remove .env do Git"

@@ -80,7 +80,7 @@ def classificar_aqi(aqi):
 
 # INTERFACE STREAMLIT
 
-st.title("🌫️>⩊< Qualidade do Ar — Parque D. Pedro II (SP)")
+st.title("🌫️ Qualidade do Ar — Parque D. Pedro II (SP)")
 st.markdown("Dados em tempo real da estação oficial e histórico local.")
 st.divider()
 

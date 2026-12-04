@@ -5,10 +5,18 @@ Este projeto implementa um dashboard **Streamlit** para acompanhar e prever qual
 
 ## 🍃 Funcionamento (resumo)
 
-### 1) Dados e histórico
+### Dados e histórico
 - A aplicação busca dados na **API WAQI** (parque D. Pedro II).
 - Ela registra o valor de **AQI** e salva/atualiza o arquivo `data/dataset.csv`.
 - Na tela principal, o dashboard usa os **últimos `WINDOW_SIZE`** valores de AQI para formar a janela de entrada do modelo.
+
+## Banco de dados (SQLite)
+
+O sistema agora persiste os dados em **`data/gaia_eco.db`** (SQLite).
+
+- **Tabela `air_quality`**: histórico de AQI, PM2.5, PM10, O₃, NO₂, CO, SO₂, temp, umidade.
+- **Migração automática**: se `data/dataset.csv` existir, ele é importado uma única vez.
+- **Vantagens**: mais rápido que CSV, evita corrupção, permite consultas SQL.
 
 ### 🌳 Modelo e escalonamento
 - `model.keras` é carregado para prever o AQI da **próxima hora**.

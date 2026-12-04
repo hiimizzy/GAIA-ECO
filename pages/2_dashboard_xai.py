@@ -171,7 +171,7 @@ aqi_atual = raw_seq[-1][0]
 risco, emoji_risco = classificar_risco(prediction)
 
 # --- CARDS DE MÉTRICAS PRINCIPAIS ---
-st.subheader("📍 Resumo da Situação")
+st.subheader("Resumo da Situação")
 col1, col2, col3 = st.columns(3)
 
 col1.metric("AQI Agora", f"{aqi_atual:.0f}", help="O índice de qualidade do ar atual.")
@@ -274,5 +274,5 @@ if st.button("🔍 Explicar esta previsão (pode levar até 30s)", type="primary
             st.markdown("Nenhum momento do passado ajudou a reduzir a poluição nesta previsão.")
 
     # Tabela escondida para quem for muito curioso
-    with st.expander("🧑‍💻 Ver dados exatos (para especialistas)"):
+    with st.expander("Ver dados exatos"):
         st.dataframe(df_shap, use_container_width=True, hide_index=True)

@@ -87,7 +87,7 @@ st.divider()
 # Barra lateral
 with st.sidebar:
     st.header("🧭 Navegação")
-    st.markdown("- **Relatos da Comunidade**\n- **Dashboard XAI (LSTM + SHAP)**")
+    st.markdown("- **Dashboard XAI (LSTM + SHAP)**")
     st.divider()
     st.caption("O botão abaixo busca os dados mais recentes na API oficial (WAQI) e salva no histórico local.")
 

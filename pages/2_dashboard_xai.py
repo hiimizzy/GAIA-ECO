@@ -50,11 +50,17 @@ def load_model_and_scaler():
 model, scaler = load_model_and_scaler()
 WINDOW_SIZE = model.input_shape[1]
 
-# 2. CONFIGURAÇÕES DA API 
+
+# 2. CONFIGURAÇÕES DA API
 load_dotenv()
-WAQI_TOKEN = os.getenv("WAQI_TOKEN")
+
+try:
+    WAQI_TOKEN = st.secrets["WAQI_TOKEN"]
+except (KeyError, FileNotFoundError):
+    WAQI_TOKEN = os.getenv("WAQI_TOKEN", "")
+
 if not WAQI_TOKEN:
-    st.error("❌ Token WAQI não encontrado. Crie um arquivo .env com WAQI_TOKEN=seu_token")
+    st.error("Token WAQI não configurado.")
     st.stop()
 
 CITY_URL = "https://api.waqi.info/feed/brazil/sao-paulo/parque-d.pedro-ii/"

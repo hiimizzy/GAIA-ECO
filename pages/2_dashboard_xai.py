@@ -1,4 +1,4 @@
-# dashboard_xai.py - COM SHAP KERNEL EXPLAINER (VERSÃO AMIGÁVEL)
+# dashboard_xai.py - COM SHAP KERNEL EXPLAINER 
 
 import streamlit as st
 import numpy as np
@@ -18,7 +18,13 @@ from sklearn.preprocessing import MinMaxScaler
 st.set_page_config(page_title="GAYA ECO - Monitoramento e IA", layout="wide")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AIR_QUALITY_CSV_PATH = os.path.join(BASE_DIR, 'data', 'air_quality_sp.csv')
+AIR_QUALITY_CSV_PATH = os.path.join(
+    BASE_DIR, 'data', 'air_quality_sp.csv'
+    )
+
+HISTORY_PATH = os.path.join(
+    BASE_DIR, 'data', 'dataset.csv'
+)
 
 # 1. CARREGAR MODELO E SCALER
 @st.cache_resource

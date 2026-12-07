@@ -30,8 +30,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# A localização deste arquivo é:
-# air_quality/pages/dashboard_xai.py
+# A localização do arquivo: air_quality/pages/dashboard_xai.py
 #
 # Portanto, parent.parent retorna a raiz air_quality.
 
